@@ -217,7 +217,161 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
+
+  /* 전역 배경색 초기화 */
+  *:not(code):not(pre):not(kbd):not(samp) {
+    background-color: inherit;
+  }
+
+  html, body {
     @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+  }
+
+  /* Nextra 콘텐츠 너비 제한 제거 */
+  :root {
+    --nextra-content-width: 100% !important;
+    --x-container-2xl: 100% !important;
+  }
+
+  /* Nextra layout container 여백 제거 */
+  body > div {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 모든 레이어 배경 통일 - 회색 배경 방지 */
+  #__next,
+  body > *,
+  main,
+  main > *,
+  div[class*="nextra"],
+  div[class*="x:"],
+  /* 추가: Nextra 내부 컨테이너들 */
+  [class*="container"],
+  [class*="wrapper"],
+  section,
+  article > div {
+    background-color: transparent !important;
+  }
+
+  /* body와 html 배경색 명시적 지정 */
+  html {
+    background-color: oklch(1 0 0) !important;
+  }
+
+  html.dark {
+    background-color: oklch(0.145 0 0) !important;
+  }
+
+  /* 메인 컨테이너 - 좌우 패딩 추가 */
+  main {
+    max-width: 100% !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    margin: 0 !important;
+  }
+
+  /* Nextra 아티클 컨테이너 - TOC와 공간 공유하도록 수정 */
+  article[class*="x:"],
+  article.x\:w-full,
+  article {
+    max-width: 100% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex-grow: 1 !important;
+    flex-shrink: 1 !important;
+    flex-basis: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* article의 부모 div (x:mx-auto x:flex 클래스) */
+  main > div[class*="x:mx-auto"],
+  main > div[class*="x:flex"] {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Nextra의 px 클래스들 오버라이드 */
+  .x\:px-4,
+  .x\:px-12,
+  .x\:md\:px-12 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Nextra의 mx-auto 클래스 오버라이드 */
+  .x\:mx-auto,
+  [class*="mx-auto"] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* max-width 제한 클래스 오버라이드 */
+  .x\:max-w-\(--nextra-content-width\),
+  [class*="max-w"] {
+    max-width: 100% !important;
+  }
+
+  /* 반응형: 모바일 */
+  @media (max-width: 768px) {
+    .x\:px-4,
+    .x\:px-12,
+    .x\:md\:px-12 {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+  }
+
+  /* 반응형: 태블릿 */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .x\:px-4,
+    .x\:px-12,
+    .x\:md\:px-12 {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+  }
+
+  /* 반응형: 데스크탑 */
+  @media (min-width: 1025px) {
+    .x\:px-4,
+    .x\:px-12,
+    .x\:md\:px-12 {
+      padding-left: 2rem !important;
+      padding-right: 2rem !important;
+    }
+  }
+
+  /* 메인 컨테이너 반응형 패딩 */
+  @media (max-width: 768px) {
+    main {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    main {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+  }
+
+  @media (min-width: 1025px) {
+    main {
+      padding-left: 2rem !important;
+      padding-right: 2rem !important;
+    }
   }
 }
+
